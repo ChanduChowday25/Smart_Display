@@ -1,0 +1,44 @@
+from PIL import Image, ImageDraw, ImageFont
+import time
+import os
+
+image_folder = os.path.join(os.getcwd(), "images")
+
+images = os.listdir(image_folder)
+images = [img for img in images if img.lower().endswith((".jpg", ".png"))]
+
+print("Images found:", images)
+
+if len(images) == 0:
+    print("No images found in folder!")
+    exit()
+
+font = ImageFont.load_default()
+
+index = 0
+
+try:
+    while True:
+        index = index % len(images)
+
+        img_path = os.path.join(image_folder, images[index])
+        img = Image.open(img_path).resize((800, 480))
+
+        draw = ImageDraw.Draw(img)
+
+        current_time = time.strftime("%H:%M:%S")
+        current_date = time.strftime("%d-%m-%Y")
+
+        draw.text((20, 20), current_time, fill="white", font=font)
+        draw.text((20, 60), current_date, fill="white", font=font)
+
+        output_path = os.path.join(os.getcwd(), "output.png")
+        img.save(output_path)
+
+        # ✅ UPDATED LINE (tap-to-close friendly)
+        os.system(f"feh --auto-zoom --reload 1 {output_path} &")
+
+        index += 1
+        time.sleep(3)
+
+except KeyboardInte
